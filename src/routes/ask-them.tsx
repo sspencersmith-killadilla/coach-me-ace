@@ -21,6 +21,7 @@ const DESC =
   "Get sharp, role-specific questions to ask at the end of your interview, and have your own questions graded and rewritten.";
 
 export const Route = createFileRoute("/ask-them")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: TITLE },

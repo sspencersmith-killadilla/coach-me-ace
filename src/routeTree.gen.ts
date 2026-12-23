@@ -15,6 +15,7 @@ import { Route as CheatSheetRouteImport } from './routes/cheat-sheet'
 import { Route as NegotiateRouteImport } from './routes/negotiate'
 import { Route as PanelRouteImport } from './routes/panel'
 import { Route as PracticeRouteImport } from './routes/practice'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StoriesRouteImport } from './routes/stories'
 import { Route as ApiTranscribeRouteImport } from './routes/api/transcribe'
 import { Route as ApiTtsRouteImport } from './routes/api/tts'
@@ -49,6 +50,11 @@ const PracticeRoute = PracticeRouteImport.update({
   path: '/practice',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StoriesRoute = StoriesRouteImport.update({
   id: '/stories',
   path: '/stories',
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/negotiate': typeof NegotiateRoute
   '/panel': typeof PanelRoute
   '/practice': typeof PracticeRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stories': typeof StoriesRoute
   '/api/transcribe': typeof ApiTranscribeRoute
   '/api/tts': typeof ApiTtsRoute
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/negotiate': typeof NegotiateRoute
   '/panel': typeof PanelRoute
   '/practice': typeof PracticeRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stories': typeof StoriesRoute
   '/api/transcribe': typeof ApiTranscribeRoute
   '/api/tts': typeof ApiTtsRoute
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/negotiate': typeof NegotiateRoute
   '/panel': typeof PanelRoute
   '/practice': typeof PracticeRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/stories': typeof StoriesRoute
   '/api/transcribe': typeof ApiTranscribeRoute
   '/api/tts': typeof ApiTtsRoute
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/negotiate'
     | '/panel'
     | '/practice'
+    | '/sitemap.xml'
     | '/stories'
     | '/api/transcribe'
     | '/api/tts'
@@ -119,6 +129,7 @@ export interface FileRouteTypes {
     | '/negotiate'
     | '/panel'
     | '/practice'
+    | '/sitemap.xml'
     | '/stories'
     | '/api/transcribe'
     | '/api/tts'
@@ -130,6 +141,7 @@ export interface FileRouteTypes {
     | '/negotiate'
     | '/panel'
     | '/practice'
+    | '/sitemap.xml'
     | '/stories'
     | '/api/transcribe'
     | '/api/tts'
@@ -142,6 +154,7 @@ export interface RootRouteChildren {
   NegotiateRoute: typeof NegotiateRoute
   PanelRoute: typeof PanelRoute
   PracticeRoute: typeof PracticeRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StoriesRoute: typeof StoriesRoute
   ApiTranscribeRoute: typeof ApiTranscribeRoute
   ApiTtsRoute: typeof ApiTtsRoute
@@ -191,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PracticeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stories': {
       id: '/stories'
       path: '/stories'
@@ -222,6 +242,7 @@ const rootRouteChildren: RootRouteChildren = {
   NegotiateRoute: NegotiateRoute,
   PanelRoute: PanelRoute,
   PracticeRoute: PracticeRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   StoriesRoute: StoriesRoute,
   ApiTranscribeRoute: ApiTranscribeRoute,
   ApiTtsRoute: ApiTtsRoute,

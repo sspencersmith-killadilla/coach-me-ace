@@ -16,6 +16,7 @@ const DESC =
   "Role-play the salary conversation with a realistic recruiter, from expectations to a lowball offer, and get coached on every reply.";
 
 export const Route = createFileRoute("/negotiate")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: TITLE },

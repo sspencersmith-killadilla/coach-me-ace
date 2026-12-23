@@ -41,6 +41,7 @@ const MODES: Mode[] = ["random", "sequential", "weakest", "mock", "promotion"];
 type Tone = "warm" | "tough";
 
 export const Route = createFileRoute("/practice")({
+  staticData: { sitemap: true },
   validateSearch: (
     search: Record<string, unknown>,
   ): { mode: Mode; count: number; cats: string; tone: Tone; limit?: number } => {

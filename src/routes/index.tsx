@@ -12,6 +12,7 @@ import { CATEGORIES, QUESTIONS, QUESTION_COUNT } from "@/data/questions";
 import { useMemo, useState } from "react";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Mock Interview Coach — Practice with a Supportive AI Coach" },

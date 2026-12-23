@@ -17,6 +17,7 @@ const DESC =
   "Face a three-person panel — hiring manager, HR, and a future peer — each with their own voice and priorities, then see who you won over.";
 
 export const Route = createFileRoute("/panel")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: TITLE },

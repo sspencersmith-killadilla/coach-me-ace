@@ -29,6 +29,7 @@ const VOICES = {
 } as const;
 
 export const Route = createFileRoute("/api/tts")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async ({ request }) => {

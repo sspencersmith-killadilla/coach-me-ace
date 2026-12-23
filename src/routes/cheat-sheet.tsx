@@ -13,6 +13,7 @@ const DESC =
   "A printable one-page summary of your fit, best stories, weak spots to watch, and the questions you'll ask — built from your practice.";
 
 export const Route = createFileRoute("/cheat-sheet")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: TITLE },

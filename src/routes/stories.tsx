@@ -12,6 +12,7 @@ const DESC =
   "Keep your best interview stories in one place, tag what each proves, and see which kinds of questions you still have no story for.";
 
 export const Route = createFileRoute("/stories")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: TITLE },
